@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria's Fairytellers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@400;700&display=swap');
+        
+        /* Stili Generali e Colori */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f9e1e8, #e0b4c8, #c191a6);
+            color: #4b4b4b;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #6a0572;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8c7ae6;
+        }
+        
+        .input-section {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .label-text {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #6a0572;
+            font-weight: 600;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .option-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 1rem;
+            border: 2px solid #e0b4c8;
+            background: #ffffff;
+            color: #8c7ae6;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            min-height: 80px;
+        }
+
+        .option-button:hover, .option-button.active {
+            border-color: #f67280;
+            background: #fdf2f8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .option-button.active {
+            background: #f67280;
+            color: white;
+        }
+
+        .option-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .prompt-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .prompt-btn {
+            background: #fff;
+            color: #6a0572;
+            border: 2px solid #6a0572;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .prompt-btn:hover, .prompt-btn.active {
+            background: #f67280;
+            color: white;
+            border-color: #f67280;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 9999px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-generate {
+            background: linear-gradient(45deg, #8c7ae6, #f67280);
+            color: white;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-reset {
+            background: #fff;
+            color: #8c7ae6;
+            border: 2px solid #8c7ae6;
+        }
+        
+        .btn-reset:hover {
+            background: #8c7ae6;
+            color: white;
+        }
+        
+        .output-section {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .chapter {
+            background: #ffffff;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #e0b4c8;
+        }
+        
+        .chapter-title {
+            font-size: 1.5rem;
+            color: #6a0572;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .chapter-content {
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .chapter-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .chapter-image.show {
+            display: block;
+        }
+        
+        .chapter-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chapter-btn {
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            color: #6a0572;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            min-width: 80px;
+        }
+
+        .chapter-btn.reading {
+            background: #f67280;
+            color: white;
+            border-color: #f67280;
+        }
+        
+        .chapter-btn:hover {
+            background: #f67280;
+            color: white;
+            border-color: #f67280;
+        }
+
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 1rem;
+            background: #f0f0f0;
+            border-radius: 9999px;
+            margin-top: 1.5rem;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #f67280, #8c7ae6);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .message-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(106, 5, 114, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        /* Stile per il selettore della lingua */
+        .language-selector-container {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        
+        #languageSelector {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e0b4c8;
+            background: rgba(255, 255, 255, 0.9);
+            color: #6a0572;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .chapter-title { font-size: 1.25rem; }
+            .chapter-content { font-size: 0.9rem; }
+            .option-button, .prompt-btn, .btn, .chapter-btn {
+                font-size: 0.8rem;
+                padding: 0.6rem 1rem;
+            }
+            .options-container { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+            .language-selector-container { top: 0.5rem; right: 0.5rem; }
+            #languageSelector { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+             <div class="language-selector-container">
+                <select id="languageSelector" aria-label="Seleziona Lingua">
+                    <option value="it">Italiano 🇮🇹</option>
+                    <option value="nap">Napoletano 🌋</option>
+                    <option value="en">English 🇬🇧</option>
+                    <option value="es">Español 🇪🇸</option>
+                    <option value="fr">Français 🇫🇷</option>
+                    <option value="de">Deutsch 🇩🇪</option>
+                    <option value="pl">Polski 🇵🇱</option>
+                    <option value="nl">Nederlands 🇳🇱</option>
+                    <option value="ru">Русский 🇷🇺</option>
+                    <option value="uk">Українська 🇺🇦</option>
+                    <option value="cs">Čeština 🇨🇿</option>
+                    <option value="ro">Română 🇷🇴</option>
+                </select>
+            </div>
+            <h1 class="text-5xl font-extrabold mb-2 text-center text-purple-800">
+                <i class="fas fa-magic text-fuchsia-400"></i> <span data-i18n="appTitle">Maria's Fairytellers</span>
+            </h1>
+            <p class="text-xl text-center text-purple-500" data-i18n="appSubtitle">
+                Crea una fiaba magica e unica, proprio come te.
+            </p>
+        </header>
+        
+        <section class="input-section">
+            <div class="input-group">
+                <label for="prompt" class="label-text">
+                    <i class="fas fa-feather-alt"></i> <span data-i18n="promptLabel">Inizia la tua fiaba con una frase:</span>
+                </label>
+                <div id="prompt-suggestions" class="prompt-suggestions">
+                    <!-- I bottoni verranno popolati dinamicamente da JS -->
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+                <div>
+                    <label class="label-text">
+                        <i class="fas fa-ruler"></i> <span data-i18n="lengthLabel">Lunghezza:</span>
+                    </label>
+                    <div id="length-options" class="options-container">
+                        <button class="option-button" data-value="short"><i class="fas fa-leaf option-icon"></i> <span data-i18n="lengthShort">Corta</span></button>
+                        <button class="option-button active" data-value="medium"><i class="fas fa-tree option-icon"></i> <span data-i18n="lengthMedium">Media</span></button>
+                        <button class="option-button" data-value="long"><i class="fas fa-mountain option-icon"></i> <span data-i18n="lengthLong">Lunga</span></button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="label-text">
+                        <i class="fas fa-paint-brush"></i> <span data-i18n="styleLabel">Stile:</span>
+                    </label>
+                    <div id="style-options" class="options-container">
+                        <button class="option-button active" data-value="classico"><i class="fas fa-crown option-icon"></i> <span data-i18n="styleClassic">Classico</span></button>
+                        <button class="option-button" data-value="poetico"><i class="fas fa-star option-icon"></i> <span data-i18n="stylePoetic">Poetico</span></button>
+                        <button class="option-button" data-value="divertente"><i class="fas fa-smile-beam option-icon"></i> <span data-i18n="styleFunny">Divertente</span></button>
+                        <button class="option-button" data-value="avventuroso"><i class="fas fa-sword option-icon"></i> <span data-i18n="styleAdventurous">Avventuroso</span></button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="label-text">
+                        <i class="fas fa-microphone"></i> <span data-i18n="voiceLabel">Voce:</span>
+                    </label>
+                    <div id="voice-options" class="options-container">
+                        <button class="option-button active" data-value="Kore"><i class="fas fa-person-dress option-icon"></i> <span data-i18n="voice1">Voce 1 (F)</span></button>
+                        <button class="option-button" data-value="Iapetus"><i class="fas fa-person option-icon"></i> <span data-i18n="voice2">Voce 2 (M)</span></button>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="label-text">
+                        <i class="fas fa-palette"></i> <span data-i18n="toneLabel">Tono:</span>
+                    </label>
+                    <div id="tone-options" class="options-container">
+                        <button class="option-button" data-value="amichevole"><i class="fas fa-heart option-icon"></i> <span data-i18n="toneFriendly">Amichevole</span></button>
+                        <button class="option-button active" data-value="magico"><i class="fas fa-sparkles option-icon"></i> <span data-i18n="toneMagical">Magico</span></button>
+                        <button class="option-button" data-value="misterioso"><i class="fas fa-eye option-icon"></i> <span data-i18n="toneMysterious">Misterioso</span></button>
+                        <button class="option-button" data-value="giocoso"><i class="fas fa-gamepad option-icon"></i> <span data-i18n="tonePlayful">Giocoso</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 mt-4 ml-2">
+                <input type="checkbox" id="generateImages" checked class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                <label for="generateImages" class="label-text m-0">
+                    <i class="fas fa-image"></i> <span data-i18n="generateImagesLabel">Genera immagini per ogni capitolo</span>
+                </label>
+            </div>
+            
+            <div class="button-container">
+                <button class="btn btn-generate" id="generateBtn">
+                    <i class="fas fa-book-sparkles"></i> <span data-i18n="generateButton">Racconta una fiaba</span>
+                </button>
+                <button class="btn btn-reset" id="resetBtn">
+                    <i class="fas fa-redo"></i> <span data-i18n="resetButton">Inizia da capo</span>
+                </button>
+            </div>
+        </section>
+        
+        <section class="output-section" id="outputSection">
+            <h2 class="text-3xl font-bold mb-4 text-center text-purple-800">
+                <i class="fas fa-scroll"></i> <span data-i18n="outputTitle">La Tua Fiaba è pronta!</span>
+            </h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="chapter-container" id="chapterContainer">
+                <!-- I capitoli verranno generati qui -->
+            </div>
+        </section>
+        
+        <footer class="text-center text-gray-500 text-sm mt-8">
+            <p id="footer-text" data-i18n="footerText">2025 | Maria's Fairytellers | Creato con amore da tuo papà Ernesto</p>
+        </footer>
+    </div>
+    
+    <div id="messageBox" class="message-box"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        /**
+         * @class FairytaleApp
+         * @description Main application object to encapsulate all logic.
+         */
+        const FairytaleApp = {
+            // Application state
+            state: {
+                currentLanguage: 'it',
+                audioInstance: null,
+                currentPlayingId: null,
+            },
+
+            // API and general configuration
+            config: {
+                ttsApiUrl: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=`,
+                storyApiUrl: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=`,
+                imageApiUrl: `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=`,
+                apiKey: "", // Left empty, will be handled by the environment
+                fetchRetries: 5,
+                fetchDelay: 1000,
+            },
+
+            // Cached UI elements
+            ui: {
+                languageSelector: document.getElementById('languageSelector'),
+                promptSuggestions: document.getElementById('prompt-suggestions'),
+                generateBtn: document.getElementById('generateBtn'),
+                resetBtn: document.getElementById('resetBtn'),
+                outputSection: document.getElementById('outputSection'),
+                chapterContainer: document.getElementById('chapterContainer'),
+                progressBar: document.getElementById('progressBar'),
+                messageBox: document.getElementById('messageBox'),
+                footerText: document.getElementById('footer-text'),
+                generateImagesCheckbox: document.getElementById('generateImages'),
+                optionContainers: {
+                    length: document.getElementById('length-options'),
+                    style: document.getElementById('style-options'),
+                    voice: document.getElementById('voice-options'),
+                    tone: document.getElementById('tone-options'),
+                }
+            },
+
+            // All translatable strings
+            translations: {
+                it: {
+                    appTitle: "Maria's Fairytellers",
+                    appSubtitle: "Crea una fiaba magica e unica, proprio come te.",
+                    promptLabel: "Inizia la tua fiaba con una frase:",
+                    lengthLabel: "Lunghezza:", lengthShort: "Corta", lengthMedium: "Media", lengthLong: "Lunga",
+                    styleLabel: "Stile:", styleClassic: "Classico", stylePoetic: "Poetico", styleFunny: "Divertente", styleAdventurous: "Avventuroso",
+                    voiceLabel: "Voce:", voice1: "Voce 1 (F)", voice2: "Voce 2 (M)",
+                    toneLabel: "Tono:", toneFriendly: "Amichevole", toneMagical: "Magico", toneMysterious: "Misterioso", tonePlayful: "Giocoso",
+                    generateImagesLabel: "Genera immagini per ogni capitolo",
+                    generateButton: "Racconta una fiaba",
+                    resetButton: "Inizia da capo",
+                    outputTitle: "La Tua Fiaba è pronta!",
+                    footerText: "2025 | Maria's Fairytellers | Creato con amore da tuo papà Ernesto",
+                    promptError: "Per favore, scegli una frase di partenza!",
+                    generatingMessage: "Creazione fiaba...", loadingAudioMessage: "Caricamento...",
+                    readButton: "Leggi", pauseButton: "Pausa", copyButton: "Copia",
+                    textCopied: "Testo copiato negli appunti!", copyError: "Errore durante la copia del testo.",
+                    audioError: "Errore nella generazione della voce. Riprova più tardi.",
+                    storyError: "Errore nella generazione della storia. Riprova.",
+                    imageError: "Errore nella generazione dell'immagine.",
+                    noStoryError: "Nessuna fiaba generata. Riprova.",
+                    prompts: [
+                        { text: "Aiuta un folletto a trovare casa!", prompt: "C'era una volta un folletto che voleva trovare una casa nel bosco..." },
+                        { text: "Un drago pasticcione!", prompt: "In un castello di caramelle, viveva un drago che amava le torte..." },
+                        { text: "Il cavaliere e il tesoro perduto...", prompt: "Un piccolo cavaliere senza paura si avventura nella foresta per trovare un tesoro..." },
+                        { text: "Un pirata che ha paura dell'acqua", prompt: "C'era una volta un temibile pirata che aveva un segreto: aveva una paura matta dell'acqua..." },
+                        { text: "La strega che voleva fare la ballerina", prompt: "Nel cuore di una foresta oscura, una giovane strega di nome Morgana sognava di diventare una ballerina..." },
+                        { text: "Il fantasma timido della biblioteca", prompt: "Nella vecchia biblioteca comunale, viveva un fantasma di nome Leo, che era troppo timido per spaventare..." },
+                        { text: "La nuvola che sognava di viaggiare", prompt: "In alto nel cielo, una piccola nuvola di nome Nuvola sognava di vedere il mondo..." },
+                        { text: "Un robot che impara a coltivare fiori", prompt: "L'unità robotica 734 è stata creata per l'efficienza, ma ha scoperto la bellezza di coltivare un giardino..." },
+                        { text: "La principessa che costruì un'astronave", prompt: "La principessa Luna non era interessata ai balli; era impegnata a costruire un'astronave nel cortile del castello..." },
+                        { text: "Il mistero della torta scomparsa", prompt: "Era il giorno del grande festival del villaggio, ma la torta premio era scomparsa misteriosamente..." },
+                        { text: "L'unicorno che perse i suoi colori", prompt: "Un giorno, un unicorno di nome Iride si svegliò e scoprì che la sua criniera arcobaleno era diventata grigia..." },
+                        { text: "Il gigante buono e l'amico inaspettato", prompt: "Un gigante gentile di nome Golia era solo, finché un giorno un piccolo topolino coraggioso non gli parlò..." },
+                        { text: "La sirena che voleva imparare a volare", prompt: "Ariel, una giovane sirena, passava le sue giornate a guardare gli uccelli, sognando di poter volare nel cielo..." },
+                        { text: "L'orso detective", prompt: "Barnaby l'orso non era un orso comune; portava un cappello da detective e risolveva i misteri della foresta..." },
+                        { text: "La fatina dei denti con il mal di denti", prompt: "Ironia della sorte, la fatina dei denti si svegliò una mattina con un terribile mal di denti..." },
+                        { text: "Il re che parlava con gli animali", prompt: "Re Federico aveva un dono segreto: poteva capire e parlare con tutti gli animali del suo regno..." },
+                        { text: "La bambina che viaggiava nelle pozzanghere", prompt: "Ogni volta che la piccola Lily saltava in una pozzanghera, non si bagnava, ma viaggiava in un mondo nuovo e magico..." },
+                        { text: "Il gatto che sognava la luna", prompt: "Un gatto nero di nome Cosmo passava le notti a fissare la luna, sognando di poterla raggiungere un giorno..." },
+                        { text: "Il mostro sotto il letto e la sua paura", prompt: "Sotto il letto di Timmy viveva un mostro di nome Zob, che aveva segretamente paura del buio..." },
+                        { text: "La matita magica", prompt: "Un giorno, un bambino trovò una matita che rendeva reale tutto ciò che disegnava..." },
+                        { text: "Il gufo saggio senza occhiali", prompt: "Il professor Gufo, il più saggio della foresta, aveva perso i suoi occhiali e non riusciva a leggere i suoi libri importanti..." }
+                    ],
+                    imageGenPrompt: "Un'illustrazione per una fiaba per bambini, stile fiabesco, cartoonesco, colori vivaci e accesi. Rappresenta questo: {prompt}"
+                },
+                nap: {
+                    appTitle: "E' Storie 'e Maria",
+                    appSubtitle: "Crea na favola magica e unica, tale e quale a te.",
+                    promptLabel: "Accuminciammo sta storia cu na frase:",
+                    lengthLabel: "Quant'è longa:", lengthShort: "Curta", lengthMedium: "Mesa mesa", lengthLong: "Longa assai",
+                    styleLabel: "Che stile:", styleClassic: "Classico", stylePoetic: "Poetico", styleFunny: "Ca fa rirere", styleAdventurous: "D'avventura",
+                    voiceLabel: "A voce:", voice1: "Voce 'e femmena", voice2: "Voce 'e masculo",
+                    toneLabel: "O' Tono:", toneFriendly: "Amichevole", toneMagical: "Magico", toneMysterious: "Misterioso", tonePlayful: "Pazziariello",
+                    generateImagesLabel: "Famme veré e' figure pe' ogne capitolo",
+                    generateButton: "Cuntame na storia",
+                    resetButton: "Accuminciammo a capo",
+                    outputTitle: "A' Favola toia è pronta!",
+                    footerText: "2025 | E' Storie 'e Maria | Fatto cu o' core da tuo papà Ernesto",
+                    promptError: "Ué, scegli na frase pe' accummincià!",
+                    generatingMessage: "Sto scrivenn' a storia...", loadingAudioMessage: "Sto caricann...",
+                    readButton: "Leggi", pauseButton: "Fermate", copyButton: "Copia",
+                    textCopied: "Cupiato, uagliò!", copyError: "Aggia sbagliato a cupià.",
+                    audioError: "A' voce nun funziona. Prova n'ata vota.",
+                    storyError: "Nun aggia pututo scrivere a storia. Prova n'ata vota.",
+                    imageError: "A' figura nun s'è caricata.",
+                    noStoryError: "Nisciuna storia è asciuta. Prova n'ata vota.",
+                    prompts: [
+                        { text: "Aiutamme o' scazzamauriello!", prompt: "Ce steva na vota nu scazzamauriello ca vuleva truva' na casa int'o bosco..." },
+                        { text: "Nu drago ca faceva e' pasticci!", prompt: "Dint'a nu castello 'e caramelle, ce steva nu drago ca le piacevano e' torte..." },
+                        { text: "O' cavalier piccerillo e o' tesoro...", prompt: "Nu cavalier piccerillo e senza paura se ne va int'a foresta a truva' nu tesoro..." },
+                        { text: "O' pirata ca teneva paura 'e ll'acqua", prompt: "Ce steva nu pirata ca se metteva paura 'e ll'acqua..." },
+                        { text: "A' janara ca vuleva abballà", prompt: "Na janara, 'mmiez a na foresta, teneva o' suonno 'e addeventà na ballerina..." },
+                        { text: "O' fantasma timido d'a biblioteca", prompt: "Dint'a biblioteca ce steva nu fantasma accussì timido ca nun faceva paura a nisciuno..." },
+                    ],
+                    imageGenPrompt: "N'illustrazione pe' na favola pe' criature, stile napulitano, culure vive. Arrappresenta chesto: {prompt}"
+                },
+                en: {
+                    appTitle: "Maria's Fairytellers",
+                    appSubtitle: "Create a magical and unique fairytale, just like you.",
+                    promptLabel: "Start your fairytale with a sentence:",
+                    lengthLabel: "Length:", lengthShort: "Short", lengthMedium: "Medium", lengthLong: "Long",
+                    styleLabel: "Style:", styleClassic: "Classic", stylePoetic: "Poetic", styleFunny: "Funny", styleAdventurous: "Adventurous",
+                    voiceLabel: "Voice:", voice1: "Voice 1 (F)", voice2: "Voice 2 (M)",
+                    toneLabel: "Tone:", toneFriendly: "Friendly", toneMagical: "Magical", toneMysterious: "Mysterious", tonePlayful: "Playful",
+                    generateImagesLabel: "Generate images for each chapter",
+                    generateButton: "Tell a fairytale",
+                    resetButton: "Start over",
+                    outputTitle: "Your Fairytale is ready!",
+                    footerText: "2025 | Maria's Fairytellers | Created with love by your dad Ernesto",
+                    promptError: "Please choose a starting phrase!",
+                    generatingMessage: "Creating fairytale...", loadingAudioMessage: "Loading...",
+                    readButton: "Read", pauseButton: "Pause", copyButton: "Copy",
+                    textCopied: "Text copied to clipboard!", copyError: "Error copying text.",
+                    audioError: "Error generating voice. Please try again later.",
+                    storyError: "Error generating story. Please try again.",
+                    imageError: "Error generating image.",
+                    noStoryError: "No fairytale was generated. Please try again.",
+                    prompts: [
+                        { text: "Help an elf find his home!", prompt: "Once upon a time, there was an elf who wanted to find a home in the woods..." },
+                        { text: "A story about a clumsy dragon!", prompt: "In a candy castle, lived a dragon who loved cakes..." },
+                        { text: "The little knight and the lost treasure...", prompt: "A fearless little knight ventures into the forest to find a treasure..." },
+                        { text: "A pirate who's afraid of water", prompt: "There once was a fearsome pirate who had a secret: he was terrified of water..." },
+                        { text: "The witch who wanted to be a ballerina", prompt: "In the heart of a dark forest, a young witch named Morgana dreamed of becoming a ballerina..." },
+                        { text: "The shy ghost of the library", prompt: "In the old town library, lived a ghost named Leo, who was too shy to be spooky..." },
+                        { text: "The cloud that dreamed of traveling", prompt: "High in the sky, a little cloud named Nimbus dreamed of seeing the world..." },
+                        { text: "A robot that learns to grow flowers", prompt: "Robotic unit 734 was built for efficiency, but it discovered the beauty of tending to a garden..." },
+                        { text: "The princess who built a spaceship", prompt: "Princess Luna wasn't interested in balls; she was busy building a spaceship in the castle courtyard..." },
+                        { text: "The mystery of the missing cake", prompt: "It was the day of the grand village festival, but the prize-winning cake had mysteriously vanished..." },
+                        { text: "The unicorn that lost its colors", prompt: "One day, a unicorn named Iris woke up to find its rainbow mane had turned gray..." },
+                        { text: "The gentle giant and the unlikely friend", prompt: "A gentle giant named Goliath was lonely, until one day a brave little mouse spoke to him..." },
+                        { text: "The mermaid who wanted to fly", prompt: "Ariel, a young mermaid, spent her days watching the birds, wishing she could fly in the sky..." },
+                        { text: "The detective bear", prompt: "Barnaby the bear was no ordinary bear; he wore a detective hat and solved the mysteries of the forest..." },
+                        { text: "The tooth fairy with a toothache", prompt: "Ironically, the tooth fairy woke up one morning with a terrible toothache..." },
+                        { text: "The king who could talk to animals", prompt: "King Frederick had a secret gift: he could understand and speak to all the animals in his kingdom..." },
+                        { text: "The girl who traveled in puddles", prompt: "Whenever little Lily jumped in a puddle, she didn't get wet, but traveled to a new, magical world..." },
+                        { text: "The cat who dreamed of the moon", prompt: "A black cat named Cosmo spent his nights gazing at the moon, dreaming of one day reaching it..." },
+                        { text: "The monster under the bed and his fear", prompt: "Under Timmy's bed lived a monster named Zob, who was secretly afraid of the dark..." },
+                        { text: "The magic pencil", prompt: "One day, a child found a pencil that made everything it drew become real..." },
+                        { text: "The wise owl without glasses", prompt: "Professor Hoot, the wisest in the forest, had lost his glasses and couldn't read his important books..." }
+                    ],
+                    imageGenPrompt: "An illustration for a children's fairytale, in a fairytale, cartoonish style, with vibrant and bright colors. It represents this: {prompt}"
+                },
+                es: {
+                    appTitle: "Los Cuentacuentos de Maria",
+                    appSubtitle: "Crea un cuento de hadas mágico y único, como tú.",
+                    promptLabel: "Empieza tu cuento con una frase:",
+                    lengthLabel: "Duración:", lengthShort: "Corto", lengthMedium: "Medio", lengthLong: "Largo",
+                    styleLabel: "Estilo:", styleClassic: "Clásico", stylePoetic: "Poético", styleFunny: "Divertido", styleAdventurous: "Aventurero",
+                    voiceLabel: "Voz:", voice1: "Voz 1 (F)", voice2: "Voz 2 (M)",
+                    toneLabel: "Tono:", toneFriendly: "Amistoso", toneMagical: "Mágico", toneMysterious: "Misterioso", tonePlayful: "Juguetón",
+                    generateImagesLabel: "Generar imágenes para cada capítulo",
+                    generateButton: "Contar un cuento",
+                    resetButton: "Empezar de nuevo",
+                    outputTitle: "¡Tu Cuento de Hadas está listo!",
+                    footerText: "2025 | Los Cuentacuentos de Maria | Creado con amor por tu papá Ernesto",
+                    promptError: "¡Por favor, elige una frase para empezar!",
+                    generatingMessage: "Creando cuento...", loadingAudioMessage: "Cargando...",
+                    readButton: "Leer", pauseButton: "Pausa", copyButton: "Copiar",
+                    textCopied: "¡Texto copiado al portapapeles!", copyError: "Error al copiar el texto.",
+                    audioError: "Error al generar la voz. Inténtalo de nuevo más tarde.",
+                    storyError: "Error al generar la historia. Inténtalo de nuevo.",
+                    imageError: "Error al generar la imagen.",
+                    noStoryError: "No se generó ningún cuento. Inténtalo de nuevo.",
+                    prompts: [
+                        { text: "¡Ayuda a un duende a encontrar su casa!", prompt: "Érase una vez un duende que quería encontrar una casa en el bosque..." },
+                        { text: "¡Un dragón torpe!", prompt: "En un castillo de caramelo, vivía un dragón al que le encantaban los pasteles..." },
+                        { text: "El caballero y el tesoro perdido...", prompt: "Un pequeño caballero sin miedo se aventura en el bosque para encontrar un tesoro..." },
+                        { text: "Un pirata que teme al agua", prompt: "Había una vez un pirata temible que tenía un secreto: le aterrorizaba el agua..." },
+                        { text: "La bruja que quería ser bailarina", prompt: "En el corazón de un oscuro bosque, una joven bruja soñaba con ser bailarina..." },
+                        { text: "El fantasma tímido de la biblioteca", prompt: "En la vieja biblioteca del pueblo, vivía un fantasma demasiado tímido para asustar..." },
+                    ],
+                    imageGenPrompt: "Una ilustración para un cuento de hadas para niños, estilo de cuento de hadas, caricaturesco, con colores vivos y brillantes. Representa esto: {prompt}"
+                },
+                fr: {
+                    appTitle: "Les Conteurs de Fées de Maria",
+                    appSubtitle: "Créez un conte de fées magique et unique, tout comme vous.",
+                    promptLabel: "Commencez votre conte avec une phrase:",
+                    lengthLabel: "Longueur:", lengthShort: "Courte", lengthMedium: "Moyenne", lengthLong: "Longue",
+                    styleLabel: "Style:", styleClassic: "Classique", stylePoetic: "Poétique", styleFunny: "Drôle", styleAdventurous: "Aventurier",
+                    voiceLabel: "Voix:", voice1: "Voix 1 (F)", voice2: "Voix 2 (M)",
+                    toneLabel: "Tonalité:", toneFriendly: "Amical", toneMagical: "Magique", toneMysterious: "Mystérieux", tonePlayful: "Joyeux",
+                    generateImagesLabel: "Générer des images pour chaque chapitre",
+                    generateButton: "Raconter un conte",
+                    resetButton: "Recommencer",
+                    outputTitle: "Votre Conte de Fées est prêt!",
+                    footerText: "2025 | Les Conteurs de Fées de Maria | Créé avec amour par ton papa Ernesto",
+                    promptError: "Veuillez choisir une phrase de départ!",
+                    generatingMessage: "Création du conte...", loadingAudioMessage: "Chargement...",
+                    readButton: "Lire", pauseButton: "Pause", copyButton: "Copier",
+                    textCopied: "Texte copié dans le presse-papiers!", copyError: "Erreur lors de la copie du texte.",
+                    audioError: "Erreur de génération de la voix. Veuillez réessayer plus tard.",
+                    storyError: "Erreur de génération de l'histoire. Veuillez réessayer.",
+                    imageError: "Erreur de génération de l'image.",
+                    noStoryError: "Aucun conte n'a été généré. Veuillez réessayer.",
+                    prompts: [
+                        { text: "Aidez un elfe à trouver sa maison !", prompt: "Il était une fois un elfe qui voulait trouver une maison dans la forêt..." },
+                        { text: "Un dragon maladroit !", prompt: "Dans un château de bonbons, vivait un dragon qui aimait les gâteaux..." },
+                        { text: "Le chevalier et le trésor perdu...", prompt: "Un petit chevalier intrépide s'aventure dans la forêt pour trouver un trésor..." },
+                        { text: "Un pirate qui a peur de l'eau", prompt: "Il était une fois un redoutable pirate qui avait un secret : il était terrifié par l'eau..." },
+                        { text: "La sorcière qui voulait être ballerine", prompt: "Au cœur d'une sombre forêt, une jeune sorcière rêvait de devenir ballerine..." },
+                        { text: "Le fantôme timide de la bibliothèque", prompt: "Dans la vieille bibliothèque de la ville, vivait un fantôme trop timide pour être effrayant..." },
+                    ],
+                    imageGenPrompt: "Une illustration pour un conte de fées pour enfants, style de conte de fées, dessin animé, avec des couleurs vives et lumineuses. Elle représente ceci : {prompt}"
+                },
+                de: {
+                    appTitle: "Marias Märchenerzähler",
+                    appSubtitle: "Erschaffe ein magisches und einzigartiges Märchen, genau wie du.",
+                    promptLabel: "Beginne dein Märchen mit einem Satz:",
+                    lengthLabel: "Länge:", lengthShort: "Kurz", lengthMedium: "Mittel", lengthLong: "Lang",
+                    styleLabel: "Stil:", styleClassic: "Klassisch", stylePoetic: "Poetisch", styleFunny: "Lustig", styleAdventurous: "Abenteuerlich",
+                    voiceLabel: "Stimme:", voice1: "Stimme 1 (W)", voice2: "Stimme 2 (M)",
+                    toneLabel: "Ton:", toneFriendly: "Freundlich", toneMagical: "Magisch", toneMysterious: "Geheimnisvoll", tonePlayful: "Verspielt",
+                    generateImagesLabel: "Bilder für jedes Kapitel generieren",
+                    generateButton: "Erzähle ein Märchen",
+                    resetButton: "Neu beginnen",
+                    outputTitle: "Dein Märchen ist bereit!",
+                    footerText: "2025 | Marias Märchenerzähler | Mit Liebe von deinem Papa Ernesto erschaffen",
+                    promptError: "Bitte wähle einen Anfangssatz!",
+                    generatingMessage: "Märchen wird erstellt...", loadingAudioMessage: "Wird geladen...",
+                    readButton: "Lesen", pauseButton: "Pause", copyButton: "Kopieren",
+                    textCopied: "Text in die Zwischenablage kopiert!", copyError: "Fehler beim Kopieren des Textes.",
+                    audioError: "Fehler bei der Stimmgenerierung. Bitte versuche es später noch einmal.",
+                    storyError: "Fehler bei der Märchenerstellung. Bitte versuche es noch einmal.",
+                    imageError: "Fehler bei der Bildgenerierung.",
+                    noStoryError: "Kein Märchen wurde generiert. Bitte versuche es noch einmal.",
+                    prompts: [
+                        { text: "Hilf einem Elf, sein Zuhause zu finden!", prompt: "Es war einmal ein Elf, der ein Zuhause im Wald finden wollte..." },
+                        { text: "Ein tollpatschiger Drache!", prompt: "In einem Süßigkeitenschloss lebte ein Drache, der Kuchen liebte..." },
+                        { text: "Der Ritter und der verlorene Schatz...", prompt: "Ein furchtloser kleiner Ritter wagt sich in den Wald, um einen Schatz zu finden..." },
+                        { text: "Ein Pirat, der Angst vor Wasser hat", prompt: "Es war einmal ein furchterregender Pirat, der ein Geheimnis hatte: Er hatte schreckliche Angst vor Wasser..." },
+                        { text: "Die Hexe, die Ballerina werden wollte", prompt: "Im Herzen eines dunklen Waldes träumte eine junge Hexe davon, Ballerina zu werden..." },
+                        { text: "Der schüchterne Geist der Bibliothek", prompt: "In der alten Stadtbibliothek lebte ein Geist, der zu schüchtern war, um zu spuken..." },
+                    ],
+                    imageGenPrompt: "Eine Illustration für ein Kindermärchen, im Märchen- und Zeichentrickstil, mit lebendigen und leuchtenden Farben. Sie stellt dar: {prompt}"
+                },
+                pl: {
+                    appTitle: "Bajarze Marii",
+                    appSubtitle: "Stwórz magiczną i wyjątkową bajkę, taką jak Ty.",
+                    promptLabel: "Zacznij swoją bajkę od zdania:",
+                    lengthLabel: "Długość:", lengthShort: "Krótka", lengthMedium: "Średnia", lengthLong: "Długa",
+                    styleLabel: "Styl:", styleClassic: "Klasyczny", stylePoetic: "Poetycki", styleFunny: "Zabawny", styleAdventurous: "Przygodowy",
+                    voiceLabel: "Głos:", voice1: "Głos 1 (K)", voice2: "Głos 2 (M)",
+                    toneLabel: "Ton:", toneFriendly: "Przyjazny", toneMagical: "Magiczny", toneMysterious: "Tajemniczy", tonePlayful: "Zabawny",
+                    generateImagesLabel: "Generuj obrazy do każdego rozdziału",
+                    generateButton: "Opowiedz bajkę",
+                    resetButton: "Zacznij od nowa",
+                    outputTitle: "Twoja bajka jest gotowa!",
+                    footerText: "2025 | Bajarze Marii | Stworzone z miłością przez twojego tatę Ernesto",
+                    promptError: "Proszę, wybierz zdanie początkowe!",
+                    generatingMessage: "Tworzenie bajki...", loadingAudioMessage: "Ładowanie...",
+                    readButton: "Czytaj", pauseButton: "Pauza", copyButton: "Kopiuj",
+                    textCopied: "Tekst skopiowany do schowka!", copyError: "Błąd podczas kopiowania tekstu.",
+                    audioError: "Błąd generowania głosu. Spróbuj ponownie później.",
+                    storyError: "Błąd generowania historii. Spróbuj ponownie.",
+                    imageError: "Błąd generowania obrazu.",
+                    noStoryError: "Nie wygenerowano bajki. Spróbuj ponownie.",
+                    prompts: [
+                        { text: "Pomóż elfowi znaleźć dom!", prompt: "Dawno, dawno temu był sobie elf, który chciał znaleźć dom w lesie..." },
+                        { text: "Niezdarny smok!", prompt: "W zamku z cukierków mieszkał smok, który uwielbiał ciasta..." },
+                        { text: "Rycerz i zaginiony skarb...", prompt: "Mały, nieustraszony rycerz wyrusza do lasu, by odnaleźć skarb..." },
+                        { text: "Pirat, który boi się wody", prompt: "Był sobie kiedyś straszny pirat, który miał sekret: panicznie bał się wody..." },
+                        { text: "Czarownica, która chciała być baletnicą", prompt: "W sercu mrocznego lasu młoda czarownica marzyła o zostaniu baletnicą..." },
+                        { text: "Nieśmiały duch z biblioteki", prompt: "W starej miejskiej bibliotece mieszkał duch, który był zbyt nieśmiały, by straszyć..." },
+                    ],
+                    imageGenPrompt: "Ilustracja do bajki dla dzieci, w stylu bajkowym, kreskówkowym, z żywymi i jaskrawymi kolorami. Przedstawia to: {prompt}"
+                },
+                nl: {
+                    appTitle: "Maria's Sprookjesvertellers",
+                    appSubtitle: "Creëer een magisch en uniek sprookje, net als jij.",
+                    promptLabel: "Begin je sprookje met een zin:",
+                    lengthLabel: "Lengte:", lengthShort: "Kort", lengthMedium: "Gemiddeld", lengthLong: "Lang",
+                    styleLabel: "Stijl:", styleClassic: "Klassiek", stylePoetic: "Poëtisch", styleFunny: "Grappig", styleAdventurous: "Avontuurlijk",
+                    voiceLabel: "Stem:", voice1: "Stem 1 (V)", voice2: "Stem 2 (M)",
+                    toneLabel: "Toon:", toneFriendly: "Vriendelijk", toneMagical: "Magisch", toneMysterious: "Mysterieus", tonePlayful: "Speels",
+                    generateImagesLabel: "Genereer afbeeldingen voor elk hoofdstuk",
+                    generateButton: "Vertel een sprookje",
+                    resetButton: "Opnieuw beginnen",
+                    outputTitle: "Je sprookje is klaar!",
+                    footerText: "2025 | Maria's Sprookjesvertellers | Met liefde gemaakt door je papa Ernesto",
+                    promptError: "Kies alstublieft een beginzin!",
+                    generatingMessage: "Sprookje wordt gemaakt...", loadingAudioMessage: "Laden...",
+                    readButton: "Lees", pauseButton: "Pauze", copyButton: "Kopiëren",
+                    textCopied: "Tekst gekopieerd naar klembord!", copyError: "Fout bij het kopiëren van de tekst.",
+                    audioError: "Fout bij het genereren van de stem. Probeer het later opnieuw.",
+                    storyError: "Fout bij het genereren van het verhaal. Probeer het opnieuw.",
+                    imageError: "Fout bij het genereren van de afbeelding.",
+                    noStoryError: "Geen sprookje gegenereerd. Probeer het opnieuw.",
+                    prompts: [
+                        { text: "Help een elf zijn huis te vinden!", prompt: "Er was eens een elf die een huis in het bos wilde vinden..." },
+                        { text: "Een onhandige draak!", prompt: "In een snoepkasteel woonde een draak die van taarten hield..." },
+                        { text: "De ridder en de verloren schat...", prompt: "Een dappere kleine ridder trekt het bos in om een schat te vinden..." },
+                        { text: "Een piraat die bang is voor water", prompt: "Er was eens een gevreesde piraat die een geheim had: hij was doodsbang voor water..." },
+                        { text: "De heks die ballerina wilde worden", prompt: "In het hart van een donker bos droomde een jonge heks ervan ballerina te worden..." },
+                        { text: "Het verlegen spook van de bibliotheek", prompt: "In de oude stadsbibliotheek woonde een spook dat te verlegen was om te spoken..." },
+                    ],
+                    imageGenPrompt: "Een illustratie voor een kindersprookje, in een sprookjesachtige, cartoonachtige stijl, met levendige en heldere kleuren. Het stelt dit voor: {prompt}"
+                },
+                ru: {
+                    appTitle: "Сказочники Марии",
+                    appSubtitle: "Создай волшебную и уникальную сказку, такую же, как ты.",
+                    promptLabel: "Начни свою сказку с фразы:",
+                    lengthLabel: "Длина:", lengthShort: "Короткая", lengthMedium: "Средняя", lengthLong: "Длинная",
+                    styleLabel: "Стиль:", styleClassic: "Классический", stylePoetic: "Поэтический", styleFunny: "Забавный", styleAdventurous: "Приключенческий",
+                    voiceLabel: "Голос:", voice1: "Голос 1 (Ж)", voice2: "Голос 2 (М)",
+                    toneLabel: "Тон:", toneFriendly: "Дружелюбный", toneMagical: "Волшебный", toneMysterious: "Загадочный", tonePlayful: "Игривый",
+                    generateImagesLabel: "Создать изображения для каждой главы",
+                    generateButton: "Рассказать сказку",
+                    resetButton: "Начать сначала",
+                    outputTitle: "Твоя сказка готова!",
+                    footerText: "2025 | Сказочники Марии | Создано с любовью от твоего папы Эрнесто",
+                    promptError: "Пожалуйста, выбери начальную фразу!",
+                    generatingMessage: "Создание сказки...", loadingAudioMessage: "Загрузка...",
+                    readButton: "Читать", pauseButton: "Пауза", copyButton: "Копировать",
+                    textCopied: "Текст скопирован в буфер обмена!", copyError: "Ошибка при копировании текста.",
+                    audioError: "Ошибка генерации голоса. Попробуй еще раз позже.",
+                    storyError: "Ошибка генерации истории. Попробуй еще раз.",
+                    imageError: "Ошибка генерации изображения.",
+                    noStoryError: "Сказка не сгенерирована. Попробуй еще раз.",
+                    prompts: [
+                        { text: "Помоги эльфу найти свой дом!", prompt: "Жил-был эльф, который хотел найти домик в лесу..." },
+                        { text: "Неуклюжий дракон!", prompt: "В конфетном замке жил дракон, который обожал торты..." },
+                        { text: "Рыцарь и потерянное сокровище...", prompt: "Маленький бесстрашный рыцарь отправляется в лес на поиски сокровища..." },
+                        { text: "Пират, который боится воды", prompt: "Жил-был грозный пират, у которого был секрет: он ужасно боялся воды..." },
+                        { text: "Ведьма, которая хотела стать балериной", prompt: "В сердце темного леса молодая ведьма мечтала стать балериной..." },
+                        { text: "Застенчивое привидение из библиотеки", prompt: "В старой городской библиотеке жило привидение, которое было слишком застенчивым, чтобы пугать..." },
+                    ],
+                    imageGenPrompt: "Иллюстрация для детской сказки, в сказочном, мультяшном стиле, с яркими и красочными цветами. Она изображает: {prompt}"
+                },
+                uk: {
+                    appTitle: "Казкарі Марії",
+                    appSubtitle: "Створи чарівну та унікальну казку, таку ж, як ти.",
+                    promptLabel: "Почни свою казку з фрази:",
+                    lengthLabel: "Довжина:", lengthShort: "Коротка", lengthMedium: "Середня", lengthLong: "Довга",
+                    styleLabel: "Стиль:", styleClassic: "Класичний", stylePoetic: "Поетичний", styleFunny: "Веселий", styleAdventurous: "Пригодницький",
+                    voiceLabel: "Голос:", voice1: "Голос 1 (Ж)", voice2: "Голос 2 (Ч)",
+                    toneLabel: "Тон:", toneFriendly: "Дружній", toneMagical: "Чарівний", toneMysterious: "Таємничий", tonePlayful: "Грайливий",
+                    generateImagesLabel: "Створити зображення для кожної глави",
+                    generateButton: "Розповісти казку",
+                    resetButton: "Почати спочатку",
+                    outputTitle: "Твоя казка готова!",
+                    footerText: "2025 | Казкарі Марії | Створено з любов'ю від твого тата Ернесто",
+                    promptError: "Будь ласка, вибери початкову фразу!",
+                    generatingMessage: "Створюю казку...", loadingAudioMessage: "Завантаження...",
+                    readButton: "Читати", pauseButton: "Пауза", copyButton: "Копіювати",
+                    textCopied: "Текст скопійовано в буфер обміну!", copyError: "Помилка копіювання тексту.",
+                    audioError: "Помилка генерації голосу. Спробуйте ще раз пізніше.",
+                    storyError: "Помилка генерації історії. Спробуйте ще раз.",
+                    imageError: "Помилка генерації зображення.",
+                    noStoryError: "Казку не було створено. Спробуйте ще раз.",
+                    prompts: [
+                        { text: "Допоможи ельфу знайти дім!", prompt: "Жив-був ельф, який хотів знайти будиночок у лісі..." },
+                        { text: "Незграбний дракон!", prompt: "У цукерковому замку жив дракон, який обожнював торти..." },
+                        { text: "Лицар і загублений скарб...", prompt: "Маленький безстрашний лицар вирушає до лісу на пошуки скарбу..." },
+                        { text: "Пірат, що боїться води", prompt: "Жив колись грізний пірат, у якого був секрет: він страшенно боявся води..." },
+                        { text: "Відьма, що хотіла стати балериною", prompt: "У серці темного лісу молода відьма мріяла стати балериною..." },
+                        { text: "Сором'язливий привид з бібліотеки", prompt: "У старій міській бібліотеці жив привид, який був надто сором'язливим, щоб лякати..." },
+                    ],
+                    imageGenPrompt: "Ілюстрація для дитячої казки, в казковому, мультяшному стилі, з яскравими та насиченими кольорами. Вона зображує: {prompt}"
+                },
+                cs: {
+                    appTitle: "Mariini Vypravěči",
+                    appSubtitle: "Vytvořte kouzelnou a jedinečnou pohádku, přesně jako vy.",
+                    promptLabel: "Začněte svou pohádku větou:",
+                    lengthLabel: "Délka:", lengthShort: "Krátká", lengthMedium: "Střední", lengthLong: "Dlouhá",
+                    styleLabel: "Styl:", styleClassic: "Klasický", stylePoetic: "Poetický", styleFunny: "Zábavný", styleAdventurous: "Dobrodružný",
+                    voiceLabel: "Hlas:", voice1: "Hlas 1 (Ž)", voice2: "Hlas 2 (M)",
+                    toneLabel: "Tón:", toneFriendly: "Přátelský", toneMagical: "Kouzelný", toneMysterious: "Tajemný", tonePlayful: "Hravý",
+                    generateImagesLabel: "Generovat obrázky pro každou kapitolu",
+                    generateButton: "Vyprávět pohádku",
+                    resetButton: "Začít znovu",
+                    outputTitle: "Vaše pohádka je připravena!",
+                    footerText: "2025 | Mariini Vypravěči | Vytvořeno s láskou od tvého táty Ernesto",
+                    promptError: "Prosím, vyberte si úvodní větu!",
+                    generatingMessage: "Vytváření pohádky...", loadingAudioMessage: "Načítání...",
+                    readButton: "Přečíst", pauseButton: "Pauza", copyButton: "Kopírovat",
+                    textCopied: "Text byl zkopírován do schránky!", copyError: "Chyba při kopírování textu.",
+                    audioError: "Chyba generování hlasu. Zkuste to prosím později.",
+                    storyError: "Chyba generování příběhu. Zkuste to prosím znovu.",
+                    imageError: "Chyba generování obrázku.",
+                    noStoryError: "Nebyla vygenerována žádná pohádka. Zkuste to prosím znovu.",
+                    prompts: [
+                        { text: "Pomoz elfovi najít domov!", prompt: "Byl jednou jeden elf, který si chtěl najít domov v lese..." },
+                        { text: "Nešikovný drak!", prompt: "V cukrovém hradě žil drak, který miloval dorty..." },
+                        { text: "Rytíř a ztracený poklad...", prompt: "Malý statečný rytíř se vydává do lesa najít poklad..." },
+                        { text: "Pirát, který se bojí vody", prompt: "Byl jednou jeden obávaný pirát, který měl tajemství: hrozně se bál vody..." },
+                        { text: "Čarodějnice, která chtěla být baletkou", prompt: "V srdci temného lesa snila mladá čarodějnice o tom, že se stane baletkou..." },
+                        { text: "Stydlivý duch z knihovny", prompt: "Ve staré městské knihovně žil duch, který byl příliš stydlivý na to, aby strašil..." },
+                    ],
+                    imageGenPrompt: "Ilustrace pro dětskou pohádku, v pohádkovém, kresleném stylu, s živými a jasnými barvami. Zobrazuje toto: {prompt}"
+                },
+                ro: {
+                    appTitle: "Povestitorii Mariei",
+                    appSubtitle: "Creează un basm magic și unic, la fel ca tine.",
+                    promptLabel: "Începe-ți basmul cu o frază:",
+                    lengthLabel: "Lungime:", lengthShort: "Scurtă", lengthMedium: "Medie", lengthLong: "Lungă",
+                    styleLabel: "Stil:", styleClassic: "Clasic", stylePoetic: "Poetic", styleFunny: "Amuzant", styleAdventurous: "Aventuros",
+                    voiceLabel: "Voce:", voice1: "Voce 1 (F)", voice2: "Voce 2 (M)",
+                    toneLabel: "Ton:", toneFriendly: "Prietenos", toneMagical: "Magic", toneMysterious: "Misterios", tonePlayful: "Jucăuș",
+                    generateImagesLabel: "Generează imagini pentru fiecare capitol",
+                    generateButton: "Spune un basm",
+                    resetButton: "Începe de la capăt",
+                    outputTitle: "Basmul tău este gata!",
+                    footerText: "2025 | Povestitorii Mariei | Creat cu dragoste de tatăl tău Ernesto",
+                    promptError: "Te rog, alege o frază de început!",
+                    generatingMessage: "Creează basmul...", loadingAudioMessage: "Se încarcă...",
+                    readButton: "Citește", pauseButton: "Pauză", copyButton: "Copiază",
+                    textCopied: "Text copiat în clipboard!", copyError: "Eroare la copierea textului.",
+                    audioError: "Eroare la generarea vocii. Te rog, încearcă din nou mai târziu.",
+                    storyError: "Eroare la generarea poveștii. Te rog, încearcă din nou.",
+                    imageError: "Eroare la generarea imaginii.",
+                    noStoryError: "Nu a fost generat niciun basm. Te rog, încearcă din nou.",
+                    prompts: [
+                        { text: "Ajută un elf să-și găsească casa!", prompt: "A fost odată ca niciodată un elf care voia să-și găsească o casă în pădure..." },
+                        { text: "Un dragon neîndemânatic!", prompt: "Într-un castel de bomboane, trăia un dragon care iubea prăjiturile..." },
+                        { text: "Cavalerul și comoara pierdută...", prompt: "Un mic cavaler neînfricat se aventurează în pădure pentru a găsi o comoară..." },
+                        { text: "Un pirat căruia îi este frică de apă", prompt: "A fost odată un pirat de temut care avea un secret: îi era teribil de frică de apă..." },
+                        { text: "Vrăjitoarea care voia să fie balerină", prompt: "În inima unei păduri întunecate, o tânără vrăjitoare visa să devină balerină..." },
+                        { text: "Fantoma timidă din bibliotecă", prompt: "În vechea bibliotecă a orașului, trăia o fantomă care era prea timidă pentru a bântui..." },
+                    ],
+                    imageGenPrompt: "O ilustrație pentru un basm pentru copii, în stil de basm, de desene animate, cu culori vii și strălucitoare. Reprezintă acest lucru: {prompt}"
+                },
+            },
+
+            /**
+             * Initializes the application.
+             */
+            init() {
+                this.detectLanguage();
+                this.updateLanguageUI();
+                this.setupEventListeners();
+                this.setupOptionButtons('length', 'medium');
+                this.setupOptionButtons('style', 'classico');
+                this.setupOptionButtons('voice', 'Kore');
+                this.setupOptionButtons('tone', 'magico');
+            },
+
+            /**
+             * Sets up all event listeners for the application.
+             */
+            setupEventListeners() {
+                this.ui.languageSelector.addEventListener('change', (e) => {
+                    this.state.currentLanguage = e.target.value;
+                    this.updateLanguageUI();
+                });
+
+                this.ui.generateBtn.addEventListener('click', () => this.generateStory());
+                this.ui.resetBtn.addEventListener('click', () => this.resetApp());
+                
+                this.ui.promptSuggestions.addEventListener('click', (e) => {
+                    const button = e.target.closest('.prompt-btn');
+                    if (button) {
+                        this.ui.promptSuggestions.querySelectorAll('.prompt-btn').forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                    }
+                });
+            },
+            
+            /**
+             * Sets up the click handlers for option button groups.
+             * @param {string} containerKey - The key for the container in ui.optionContainers.
+             * @param {string} initialValue - The default active value.
+             */
+            setupOptionButtons(containerKey, initialValue) {
+                const container = this.ui.optionContainers[containerKey];
+                if (!container) return;
+                
+                container.addEventListener('click', (e) => {
+                    const button = e.target.closest('.option-button');
+                    if (button) {
+                        container.querySelectorAll('.option-button').forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                    }
+                });
+
+                const initialButton = container.querySelector(`[data-value="${initialValue}"]`);
+                if (initialButton) {
+                    initialButton.classList.add('active');
+                }
+            },
+
+            /**
+             * Detects browser language and sets it as default if supported.
+             */
+            detectLanguage() {
+                const browserLang = navigator.language.split('-')[0];
+                if (this.translations[browserLang]) {
+                    this.state.currentLanguage = browserLang;
+                    this.ui.languageSelector.value = browserLang;
+                }
+            },
+
+            /**
+             * Updates the entire UI with the strings for the current language.
+             */
+            updateLanguageUI() {
+                const lang = this.state.currentLanguage;
+                const t = this.translations[lang] || this.translations.it; // Fallback to Italian
+
+                document.documentElement.lang = lang;
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.dataset.i18n;
+                    if (t[key]) {
+                        el.textContent = t[key];
+                    } else if (this.translations.it[key]) {
+                        el.textContent = this.translations.it[key]; // Fallback for partially translated languages
+                    }
+                });
+                
+                // Update prompt suggestions
+                this.ui.promptSuggestions.innerHTML = '';
+                const prompts = t.prompts || this.translations.it.prompts;
+                prompts.forEach(p => {
+                    const button = document.createElement('button');
+                    button.className = 'prompt-btn';
+                    button.dataset.prompt = p.prompt;
+                    button.textContent = p.text;
+                    this.ui.promptSuggestions.appendChild(button);
+                });
+            },
+            
+            /**
+             * Main function to start the story generation process.
+             */
+            async generateStory() {
+                const t = this.translations[this.state.currentLanguage] || this.translations.it;
+                const activePrompt = this.ui.promptSuggestions.querySelector('.active');
+                if (!activePrompt) {
+                    this.showMessage(t.promptError);
+                    return;
+                }
+
+                this.setLoadingState(true);
+                this.ui.outputSection.style.display = 'block';
+                this.ui.chapterContainer.innerHTML = '';
+                this.ui.progressBar.style.width = '0%';
+                
+                await this.generateOnlineStory();
+
+                this.setLoadingState(false);
+                this.ui.outputSection.scrollIntoView({ behavior: 'smooth' });
+            },
+
+            /**
+             * Fetches the story from the Gemini API.
+             */
+            async generateOnlineStory() {
+                const t = this.translations[this.state.currentLanguage] || this.translations.it;
+                const promptText = this.ui.promptSuggestions.querySelector('.active')?.dataset.prompt;
+                const voiceName = this.ui.optionContainers.voice.querySelector('.active')?.dataset.value;
+                const selectedStyle = this.ui.optionContainers.style.querySelector('.active')?.dataset.value;
+                const length = this.ui.optionContainers.length.querySelector('.active')?.dataset.value;
+                const tone = this.ui.optionContainers.tone.querySelector('.active')?.dataset.value;
+                
+                let totalChapters;
+                if (length === 'short') totalChapters = 3;
+                else if (length === 'long') totalChapters = 7;
+                else totalChapters = 5;
+
+                const prompt = `Please generate a children's fairy tale in ${this.state.currentLanguage}. The style should be "${selectedStyle}" and the tone "${tone}", based on the starting sentence "${promptText}". The story must be divided into ${totalChapters} chapters. Each chapter must have a title and content. The entire response must be a JSON array of objects, where each object has "title" and "content" properties.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: { "title": { "type": "STRING" }, "content": { "type": "STRING" } }
+                            }
+                        }
+                    }
+                };
+
+                try {
+                    const response = await this.exponentialBackoffFetch(this.config.storyApiUrl + this.config.apiKey, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    const jsonText = result.candidates[0].content.parts[0].text;
+                    const chapters = JSON.parse(jsonText);
+                    await this.renderChapters(chapters, voiceName, this.ui.generateImagesCheckbox.checked);
+                } catch (error) {
+                    console.error('Error in online story generation:', error);
+                    this.showMessage(t.storyError);
+                }
+            },
+
+            /**
+             * Renders the generated chapters to the DOM.
+             * @param {Array} chapters - Array of chapter objects {title, content}.
+             * @param {string} voiceName - The voice to use for TTS.
+             * @param {boolean} generateImages - Whether to generate images.
+             */
+            async renderChapters(chapters, voiceName, generateImages) {
+                const t = this.translations[this.state.currentLanguage] || this.translations.it;
+                if (!Array.isArray(chapters) || chapters.length === 0) {
+                    this.showMessage(t.noStoryError);
+                    return;
+                }
+
+                const totalChapters = chapters.length;
+                for (let i = 0; i < totalChapters; i++) {
+                    const chapter = chapters[i];
+                    if (!chapter || !chapter.content) continue;
+
+                    const chapterElement = document.createElement('div');
+                    chapterElement.className = 'chapter';
+                    chapterElement.style.borderLeftColor = ['#f67280', '#8c7ae6', '#3b8b64'][i % 3];
+                    
+                    const imageHtml = generateImages ? `<img src="https://placehold.co/600x400/f0f0f0/6a0572?text=${t.loadingImageMessage || 'Loading image...'}" alt="Chapter illustration" class="chapter-image show" id="image-${i}">` : '';
+
+                    chapterElement.innerHTML = `
+                        <div class="chapter-header">
+                            <h3 class="chapter-title"><i class="fas fa-bookmark text-pink-500"></i> ${chapter.title || `Chapter ${i+1}`}</h3>
+                            <div class="chapter-controls">
+                                <button class="chapter-btn read-btn" data-chapter-id="${i}"><i class="fas fa-play"></i> ${t.readButton || 'Read'}</button>
+                                <button class="chapter-btn copy-btn" data-chapter-id="${i}"><i class="fas fa-copy"></i> ${t.copyButton || 'Copy'}</button>
+                            </div>
+                        </div>
+                        <div id="chapterContent-${i}" class="chapter-content">${chapter.content}</div>
+                        ${imageHtml}
+                    `;
+                    this.ui.chapterContainer.appendChild(chapterElement);
+
+                    // Add event listeners to the new buttons
+                    chapterElement.querySelector('.read-btn').addEventListener('click', (e) => this.handleReadClick(e.currentTarget));
+                    chapterElement.querySelector('.copy-btn').addEventListener('click', (e) => this.copyToClipboard(`chapterContent-${e.currentTarget.dataset.chapterId}`));
+                    
+                    if (generateImages) {
+                        this.generateAndSetImage(i, chapter.content);
+                    }
+                    
+                    this.ui.progressBar.style.width = `${((i + 1) / totalChapters) * 100}%`;
+                }
+            },
+            
+            /**
+             * Handles the click event for the 'Read' button.
+             * @param {HTMLElement} button - The button that was clicked.
+             */
+            handleReadClick(button) {
+                const chapterId = button.dataset.chapterId;
+                const text = document.getElementById(`chapterContent-${chapterId}`).innerText;
+                const voiceName = this.ui.optionContainers.voice.querySelector('.active')?.dataset.value;
+                this.readText(text, chapterId, voiceName);
+            },
+
+            /**
+             * Generates an image and updates the corresponding img element.
+             * @param {number} chapterIndex - The index of the chapter.
+             * @param {string} chapterContent - The content to base the image on.
+             */
+            async generateAndSetImage(chapterIndex, chapterContent) {
+                const t = this.translations[this.state.currentLanguage] || this.translations.it;
+                const imageElement = document.getElementById(`image-${chapterIndex}`);
+                if (!imageElement) return;
+
+                try {
+                    const imageGenPrompt = t.imageGenPrompt || this.translations.it.imageGenPrompt;
+                    const prompt = imageGenPrompt.replace('{prompt}', chapterContent.replace(/<[^>]*>/g, '').substring(0, 200));
+                    const imageUrl = await this.generateImage(prompt);
+                    if (imageUrl) {
+                        imageElement.src = imageUrl;
+                    } else {
+                        imageElement.src = `https://placehold.co/600x400/f67280/ffffff?text=${t.imageErrorPlaceholder || 'Image+not+available'}`;
+                    }
+                } catch (error) {
+                    console.error('Error during image generation:', error);
+                    this.showMessage(t.imageError);
+                }
+            },
+
+            /**
+             * Generates an image using the Imagen API.
+             * @param {string} prompt - The prompt for image generation.
+             * @returns {Promise<string|null>} The base64 image URL or null.
+             */
+            async generateImage(prompt) {
+                if (!prompt || typeof prompt !== 'string') return null;
+                
+                const payload = {
+                    instances: { prompt },
+                    parameters: { "sampleCount": 1 }
+                };
+                
+                try {
+                    const response = await this.exponentialBackoffFetch(this.config.imageApiUrl + this.config.apiKey, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    if (result.predictions && result.predictions[0].bytesBase64Encoded) {
+                        return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    }
+                    return null;
+                } catch (error) {
+                    console.error('Error generating image:', error);
+                    return null;
+                }
+            },
+
+            /**
+             * Generates and plays audio for the given text.
+             * @param {string} text - The text to convert to speech.
+             * @param {string} chapterId - The ID of the chapter being read.
+             * @param {string} voiceName - The name of the voice to use.
+             */
+            async readText(text, chapterId, voiceName) {
+                const t = this.translations[this.state.currentLanguage] || this.translations.it;
+                const readBtn = this.ui.chapterContainer.querySelector(`.read-btn[data-chapter-id="${chapterId}"]`);
+
+                if (this.state.audioInstance && this.state.currentPlayingId === chapterId) {
+                    this.state.audioInstance.pause();
+                    this.state.audioInstance = null;
+                    readBtn.innerHTML = `<i class="fas fa-play"></i> ${t.readButton || 'Read'}`;
+                    readBtn.classList.remove('reading');
+                    return;
+                }
+
+                if (this.state.audioInstance) {
+                    this.state.audioInstance.pause();
+                    document.querySelectorAll('.read-btn').forEach(el => {
+                        const lang = el.closest('.chapter-container').parentElement.querySelector('[data-i18n="appTitle"]').lang || 'it';
+                        const btnText = (this.translations[lang] || this.translations.it).readButton || 'Read';
+                        el.classList.remove('reading');
+                        el.innerHTML = `<i class="fas fa-play"></i> ${btnText}`;
+                    });
+                }
+                
+                if (!readBtn) return;
+                readBtn.innerHTML = `<span class="loading-spinner"></span> ${t.loadingAudioMessage || 'Loading...'}`;
+                readBtn.classList.add('reading');
+                
+                const prompt = `Say in a magical, fairy-tale voice: ${text}`;
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                try {
+                    const response = await this.exponentialBackoffFetch(this.config.ttsApiUrl + this.config.apiKey, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    if (!part?.inlineData?.data) throw new Error('Invalid audio data from API');
+                    
+                    const sampleRate = parseInt(part.inlineData.mimeType.match(/rate=(\d+)/)[1], 10);
+                    const pcmData = this.base64ToArrayBuffer(part.inlineData.data);
+                    const wavBlob = this.pcmToWav(new Int16Array(pcmData), sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    this.state.audioInstance = new Audio(audioUrl);
+                    this.state.currentPlayingId = chapterId;
+
+                    this.state.audioInstance.onended = () => {
+                        readBtn.innerHTML = `<i class="fas fa-play"></i> ${t.readButton || 'Read'}`;
+                        readBtn.classList.remove('reading');
+                        this.state.audioInstance = null;
+                        this.state.currentPlayingId = null;
+                    };
+
+                    this.state.audioInstance.play();
+                    readBtn.innerHTML = `<i class="fas fa-pause"></i> ${t.pauseButton || 'Pause'}`;
+
+                } catch (error) {
+                    console.error('Error generating audio:', error);
+                    this.showMessage(t.audioError);
+                    readBtn.innerHTML = `<i class="fas fa-play"></i> ${t.readButton || 'Read'}`;
+                    readBtn.classList.remove('reading');
+                }
+            },
+
+            /**
+             * Resets the application to its initial state.
+             */
+            resetApp() {
+                this.ui.promptSuggestions.querySelectorAll('.prompt-btn').forEach(btn => btn.classList.remove('active'));
+                this.ui.outputSection.style.display = 'none';
+                this.ui.chapterContainer.innerHTML = '';
+                this.ui.progressBar.style.width = '0%';
+                if (this.state.audioInstance) {
+                    this.state.audioInstance.pause();
+                    this.state.audioInstance = null;
+                }
+            },
+            
+            /**
+             * Toggles the loading state of the UI.
+             * @param {boolean} isLoading - Whether the app is loading.
+             */
+            setLoadingState(isLoading) {
+                const t = this.translations[this.state.currentLanguage] || this.translations.it;
+                if (isLoading) {
+                    this.ui.generateBtn.innerHTML = `<span class="loading-spinner"></span> ${t.generatingMessage || 'Creating...'}`;
+                    this.ui.generateBtn.disabled = true;
+                    document.querySelectorAll('.option-button, .prompt-btn, .btn-reset').forEach(btn => btn.disabled = true);
+                } else {
+                    this.ui.generateBtn.innerHTML = `<i class="fas fa-book-sparkles"></i> ${t.generateButton || 'Tell a fairytale'}`;
+                    this.ui.generateBtn.disabled = false;
+                    document.querySelectorAll('.option-button, .prompt-btn, .btn-reset').forEach(btn => btn.disabled = false);
+                }
+            },
+
+            // --- UTILITY FUNCTIONS ---
+
+            showMessage(text) {
+                this.ui.messageBox.textContent = text;
+                this.ui.messageBox.classList.add('show');
+                setTimeout(() => this.ui.messageBox.classList.remove('show'), 3000);
+            },
+
+            copyToClipboard(elementId) {
+                const t = this.translations[this.state.currentLanguage] || this.translations.it;
+                const text = document.getElementById(elementId).innerText;
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    this.showMessage(t.textCopied || 'Text copied!');
+                } catch (err) {
+                    console.error('Fallback copy error:', err);
+                    this.showMessage(t.copyError || 'Error copying.');
+                }
+                document.body.removeChild(textArea);
+            },
+
+            async exponentialBackoffFetch(url, options, retries = this.config.fetchRetries, delay = this.config.fetchDelay) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) throw new Error(`API call failed: ${response.status}`);
+                    return response;
+                } catch (error) {
+                    if (retries > 0) {
+                        await new Promise(res => setTimeout(res, delay));
+                        return this.exponentialBackoffFetch(url, options, retries - 1, delay * 2);
+                    }
+                    throw error;
+                }
+            },
+
+            base64ToArrayBuffer(base64) {
+                const binaryString = atob(base64);
+                const len = binaryString.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) bytes[i] = binaryString.charCodeAt(i);
+                return bytes.buffer;
+            },
+
+            pcmToWav(pcmData, sampleRate) {
+                const buffer = new ArrayBuffer(44 + pcmData.length * 2);
+                const view = new DataView(buffer);
+                view.setUint32(0, 0x46464952, true); // "RIFF"
+                view.setUint32(4, 36 + pcmData.length * 2, true);
+                view.setUint32(8, 0x45564157, true); // "WAVE"
+                view.setUint32(12, 0x20746d66, true); // "fmt "
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true);
+                view.setUint16(22, 1, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                view.setUint32(36, 0x61746164, true); // "data"
+                view.setUint32(40, pcmData.length * 2, true);
+                let offset = 44;
+                for (let i = 0; i < pcmData.length; i++, offset += 2) {
+                    view.setInt16(offset, pcmData[i], true);
+                }
+                return new Blob([view], { type: 'audio/wav' });
+            },
+        };
+
+        // Start the application
+        FairytaleApp.init();
+
+    });
+    </script>
+</body>
+</html>
